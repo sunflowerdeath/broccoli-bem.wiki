@@ -23,7 +23,7 @@ Blocks, elements and modifiers on levels have implementations in different techn
 For example: `button.js, button_color_red.png, button__icon.ie8.css, dropdown__menu.css`
 
 Directory structure inside levels doesn't matter, because file names are globally unique.
-But usually people create separate folder for every block, and optionally subfolders for elements and modifiers.
+But usually blocks have separate folders and optionally subfolders for elements and modifiers.
 
 Example:
 ```
