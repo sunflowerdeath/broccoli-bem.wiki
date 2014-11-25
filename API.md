@@ -1,13 +1,11 @@
-
-
 Builder(options)
-===============
+================
 
-###options.declName
+###options.blockName
 
 Type: `string`
 
-Имя собираемой декларации.
+Name of block to build.
 
 ###options.deployPath
 
@@ -15,28 +13,33 @@ Type: `string`
 
 Default: `/deploy`
 
-Путь до папки с собранными файлами в браузере.
+Path to built files in browser.
 
 ###options.levels
 
 Type: `array.<string>`
+
 Default: `['/blocks']`
 
-Пути папок БЭМ уровней.
+Path of BEM-levels folders.
 
 ###options.techs
 
 Type: `array.<string>`
 
-Список используемых технологий.
+Default: `[TODO]`
+
+List of used technologies.
 
 ###options.techModules
 
 Type: `array.<object>`
 
-Модули со сборщиками технологий.
+Default: `[TODO]`
 
-Например:
+Modules with technologies builders.
+
+Example:
 ```
 techsModules: [
     require('broccoli-bem-build-techs'),
@@ -47,44 +50,80 @@ techsModules: [
 Tech
 ====
 
+API for technology builders.
+
 ###Tree(levelsTree, deps, options)
 
-Плагин для broccoli для сборки технологии.
+Broccoli plugin that builds tech files.
+It takes following arguments:
 
-**levelsTree** &mdash; Входное дерево с файлами технологии.
+**levelsTree** &mdash; Input tree with tech files from levels.
 
-**deps** &mdash; Объект с зависимостями.
+**deps** &mdash; Object with dependencies.
 
-**options** &mdash; Опции сборщика.
+**options** &mdash; Builder's options.
+
+To match tech files with dependencies you can use function 
+`findDepsFiles(levelsDir, deps, suffix)`.
+It returns object with lists of files for each module.
+
+Example:
+```js
+var MyTech = function() {
+	this.levelsTree = levelsTree
+	this.deps = deps
+	this.config = config
+}
+
+MyTech.prototype.read = function(readTree) {
+	var self = this
+	return readTree(this.levelsTree).then(function(levelsDir) {
+		var depsFiles = findDepsFiles(levelsDir, self.deps, 'mytech')
+		return _.map(depsFiles, function(files, moduleName) {
+			//here code that builds files of module 'moduleName'.
+		})
+	})
+}
+
+MyTech.prototype.cleanup = function() {}
+```
 
 ###suffixes
 
 Type: `array`
 
-Список суффиксов файлов технологии.<br>
-Например: `['js', 'css']`
+List of tech files suffixes.<br>
+Example: `['js', 'css']`
 
 ###preprocessor
 
 Type: `boolean`
 
-Является ли технология препроцессором.<br>
-Результаты работы препроцессоров не включаются в финальный резльтат.
+Default: `false`
+
+Is the technology a preprocessor.<br>
+Results of preprocessors are not included in the final build result.
 
 ###postprocessor
 
 Type: `boolean`
 
-Является ли технология постпроцессором.<br>
-Результаты работы постпроцессоров заменяют результаты обрабатываемой технологии.
+Default: `false`
+
+Is the technology a postprocessor.<br>
+Results of postprocessors are replaced by results of processed technologies.
 
 ###prevTechs
 Type: `array`
 
-Список технологий, которые должны быть собраны раньше текущей.<br>
-В levelsTree для текущей технологии будут объединены её собственные файлы и файлы, полученные в результате выполнения предыдущих технологий. 
+Default: `[]`
+
+List of technologies that are built before current.<br>
+LevelsTree of current technology has its own files and files received as a result of building its previous technologies.
 
 ###nextTechs
 Type: `array`
 
-Список технологий, которые должны быть собраны после текущей.
+Default: `[]`
+
+List of technologies that are built after current.
