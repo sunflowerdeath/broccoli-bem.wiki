@@ -126,5 +126,5 @@ Type: `array`
 
 Default: `[]`
 
-List of technologies that are built after current.
+List of technologies that are built after current.<br>
 LevelsTrees of next technologies will contain result of building current technology.
