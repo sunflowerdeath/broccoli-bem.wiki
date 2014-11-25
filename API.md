@@ -70,19 +70,19 @@ It returns object with lists of files for each module.
 Example:
 ```js
 var MyTech = function() {
-	this.levelsTree = levelsTree
-	this.deps = deps
-	this.config = config
+  this.levelsTree = levelsTree
+  this.deps = deps
+  this.config = config
 }
 
 MyTech.prototype.read = function(readTree) {
-	var self = this
-	return readTree(this.levelsTree).then(function(levelsDir) {
-		var depsFiles = findDepsFiles(levelsDir, self.deps, 'mytech')
-		return _.map(depsFiles, function(files, moduleName) {
-			//here code that builds files of module 'moduleName'.
-		})
-	})
+  var self = this
+  return readTree(this.levelsTree).then(function(levelsDir) {
+    var depsFiles = findDepsFiles(levelsDir, self.deps, 'mytech')
+    return _.map(depsFiles, function(files, moduleName) {
+      //here code that builds files of module 'moduleName'.
+    })
+  })
 }
 
 MyTech.prototype.cleanup = function() {}
@@ -119,7 +119,7 @@ Type: `array`
 Default: `[]`
 
 List of technologies that are built before current.<br>
-LevelsTree of current technology has its own files and files received as a result of building its previous technologies.
+LevelsTree of current technology contains its own files and files received as a result of building its previous technologies.
 
 ###nextTechs
 Type: `array`
@@ -127,3 +127,4 @@ Type: `array`
 Default: `[]`
 
 List of technologies that are built after current.
+LevelsTrees of next technologies will contain result of building current technology.
