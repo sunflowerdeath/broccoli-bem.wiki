@@ -21,7 +21,7 @@ Type: `array.<string>`
 
 Default: `['/blocks']`
 
-Path of BEM-levels folders.
+Paths of levels directories.
 
 ###options.techs
 
@@ -40,21 +40,23 @@ Default: `[TODO]`
 Modules with technologies builders.
 
 Example:
-```
+```js
 techsModules: [
-    require('broccoli-bem-build-techs'),
-    require('broccoli-bem-test-techs')
+  require('broccoli-bem-build-techs'),
+  require('broccoli-bem-test-techs')
 ]
 ```
 
-Tech
-====
+Technology builders
+===================
 
-API for technology builders.
+Technology builder is an object with following properties:
 
-###Tree(levelsTree, deps, options)
+###Tree
 
-Broccoli plugin that builds tech files.
+Type: `function(levelsTree, deps, options)`
+
+Broccoli plugin that builds technology files.
 It takes following arguments:
 
 **levelsTree** &mdash; Input tree with tech files from levels.
@@ -66,6 +68,7 @@ It takes following arguments:
 To match tech files with dependencies you can use function 
 `findDepsFiles(levelsDir, deps, suffix)`.
 It returns object with lists of files for each module.
+Filepaths are relative to levelsDir.
 
 Example:
 ```js
@@ -79,7 +82,7 @@ MyTech.prototype.read = function(readTree) {
   var self = this
   return readTree(this.levelsTree).then(function(levelsDir) {
     var depsFiles = findDepsFiles(levelsDir, self.deps, 'mytech')
-    return _.map(depsFiles, function(files, moduleName) {
+    _.map(depsFiles, function(files, moduleName) {
       //here code that builds files of module 'moduleName'.
     })
   })
@@ -92,7 +95,8 @@ MyTech.prototype.cleanup = function() {}
 
 Type: `array`
 
-List of tech files suffixes.<br>
+List of tech files suffixes.
+
 Example: `['js', 'css']`
 
 ###preprocessor
@@ -114,6 +118,7 @@ Is the technology a postprocessor.<br>
 Results of postprocessors are replaced by results of processed technologies.
 
 ###prevTechs
+
 Type: `array`
 
 Default: `[]`
@@ -122,6 +127,7 @@ List of technologies that are built before current.<br>
 LevelsTree of current technology contains its own files and files received as a result of building its previous technologies.
 
 ###nextTechs
+
 Type: `array`
 
 Default: `[]`
