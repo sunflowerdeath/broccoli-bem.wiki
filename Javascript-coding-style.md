@@ -79,7 +79,7 @@ Limit line lengths to 100 characters.
 
 ###Variables
 
-When declaring several variables in one place use multiple `var`.
+When declaring several variables in one place use multiple `var` statements.
 
 ```js
 var a = 123
