@@ -81,13 +81,6 @@ Limit line lengths to 100 characters.
 
 When declaring several variables in one place use multiple `var` statements.
 
-```js
-var a = 123
-var b = {
-  a: 1
-}
-```
-
 ###Names
 
 * `lowerCamelCase` for variables, methods and namespaces.
