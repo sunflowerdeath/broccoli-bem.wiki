@@ -86,3 +86,36 @@ When declaring several variables in one place use multiple `var` statements.
 * `lowerCamelCase` for variables, methods and namespaces.
 * `UpperCamelCase` for constructors.
 * `CAPS_CASE` for constants.
+
+###Comments
+
+Comments for functions, properties and variables should use JSDoc style.
+Descriptions in JSDoc must be full sentences.
+
+```
+/**
+ * Does something.
+ * @param name {type} Some parameter.
+ * @returns {type} Returns something.
+ */
+var doSomething = function(name) {
+  //...
+}
+```
+
+Comments for code sections should use single-line style.
+Text is indented from `//` with one space and starts with capital letter.
+
+```
+// Good
+//bad
+```
+
+If comment have more than one sentence, use periods at the end of sentences.
+
+```
+// Does something.
+// Then it does something else.
+doSomething()
+```
+
