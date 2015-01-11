@@ -34,8 +34,8 @@ This prevents expressions from being interpreted as a continuation of the previo
 
 Curly braces are on the same line as the thing that requires them.
 
-When braces are optional, do not use them, if the entire expression is on the same line.
-If the expression is on the next line, braces are required.
+When braces are optional, do not use them, if entire expression is on the same line.
+If an expression is on the next line, braces are required.
 
 ```js
 if (condition) doSomething()
@@ -83,7 +83,7 @@ When declaring several variables in one place use multiple `var` statements.
 
 ###Names
 
-* `lowerCamelCase` for variables, methods and namespaces.
+* `lowerCamelCase` for variables, methods, namespaces and **filenames**.
 * `UpperCamelCase` for constructors.
 * `CAPS_CASE` for constants.
 
@@ -92,28 +92,28 @@ When declaring several variables in one place use multiple `var` statements.
 Comments for functions, properties and variables should use JSDoc style.
 Descriptions in JSDoc must be full sentences.
 
-```
+```js
 /**
  * Does something.
  * @param name {type} Some parameter.
  * @returns {type} Returns something.
  */
 var doSomething = function(name) {
-  //...
+  // ...
 }
 ```
 
 Comments for code sections should use single-line style.
 Text is indented from `//` with one space and starts with capital letter.
 
-```
+```js
 // Good
 //bad
 ```
 
 If comment have more than one sentence, use periods at the end of sentences.
 
-```
+```js
 // Does something.
 // Then it does something else.
 doSomething()
