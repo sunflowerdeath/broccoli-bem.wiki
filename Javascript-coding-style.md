@@ -4,7 +4,7 @@ Javascript Coding Style
 
 ###Indentation
 
-Use tabs size of 2 spaces.
+Use tabs.
 
 If file have only one top level block, its content is not indented,
 but it should be separated by blank lines.
