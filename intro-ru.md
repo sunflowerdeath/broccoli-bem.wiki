@@ -72,7 +72,7 @@ module.exports = bem({
 
 Чтобы выполнить сборку, используется команда `broccoli build deploy-dir`.
 <br>
-Чтобы запустить сервер разработки &ndash; `broccoli serve`.
+Чтобы запустить сервер для разработки &ndash; `broccoli serve`.
 
 ## Ссылки на документацию
 
