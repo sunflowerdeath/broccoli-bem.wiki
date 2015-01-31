@@ -49,3 +49,29 @@ _или в [документации](https://github.com/broccolijs/broccoli)._
 * Возможность добавлять дополнительные технологии как отдельные модули.
 * Очень быстрая пересборка засчёт кэширования.
 * Дев-сервер и лайв релоад засчет встроенной в broccoli функциональности.
+
+## Как это использовать
+
+Сначала надо установить broccoli и broccoli-bem:
+
+```
+npm install broccoli
+npm install broccoli-bem
+```
+
+Затем, создать файл `Brocfile.js` в папке проекта и настроить сборку:
+
+```
+var bem = require('broccoli-bem')
+
+module.exports = bem({
+	blockName: 'index', // Cобираемый блок
+	levels: ['path/to/level'] // Пути уровней переопределения
+})
+```
+
+[Полный список настроек](#)
+
+Чтобы выполнить сборку, используется команда `broccoli build deploy-dir`.
+<br>
+Чтобы запустить сервер разработки &ndash; `broccoli serve`.
