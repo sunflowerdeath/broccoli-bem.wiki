@@ -56,7 +56,8 @@ _или в [документации](https://github.com/broccolijs/broccoli)._
 Сначала надо установить broccoli и broccoli-bem:
 
 ```
-npm install broccoli -g
+npm install broccoli
+npm install --global broccoli-cli
 npm install broccoli-bem
 ```
 
