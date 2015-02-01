@@ -66,8 +66,8 @@ npm install broccoli-bem
 var bem = require('broccoli-bem')
 
 module.exports = bem({
-	blockName: 'index', // Cобираемый блок
-	levels: ['path/to/level'] // Пути уровней переопределения
+  blockName: 'index', // Cобираемый блок
+  levels: ['path/to/level'] // Пути уровней переопределения
 })
 ```
 
