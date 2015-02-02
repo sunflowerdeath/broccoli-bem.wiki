@@ -78,6 +78,6 @@ module.exports = bem({
 
 ## Ссылки на документацию
 
-* [Структура проекта](№)
-* [Настройки](#)
-* [Список технологий](#)
+* [Структура проекта](https://github.com/sunflowerdeath/broccoli-bem/blob/master/docs/projects.md)
+* [Настройки](https://github.com/sunflowerdeath/broccoli-bem/blob/master/docs/api.md)
+* [Список технологий](https://github.com/sunflowerdeath/broccoli-bem/blob/master/docs/techs.md)
